@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Medical Image Analysis System for Brain Tumor and Alzheimer's Detection">
+    <title>Medical Image Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> Medical Image Analysis</h1>
+            <p class="subtitle">Upload an image to detect brain tumors or Alzheimer's disease</p>
+        </header>
+
+        <main>
+            <form id="uploadForm" action="/predict" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="detection_type">Select Analysis Type:</label>
+                    <select id="detection_type" name="detection_type" required aria-label="Select detection type">
+                        <option value="" disabled selected>Choose an option</option>
+                        <option value="brain_tumor">Brain Tumor Detection</option>
+                        <option value="alzheimers">Alzheimer's Detection</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">Upload Image:</label>
+                    <div class="file-upload">
+                        <input type="file" id="file" name="file" accept="image/*" required 
+                               aria-label="Upload image file">
+                        <div class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Choose a file</span>
+                        </div>
+                    </div>
+                    <div id="preview" class="image-preview" style="display: none;">
+                        <img id="previewImage" src="#" alt="Preview">
+                        <button type="button" class="remove-preview" aria-label="Remove image">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" id="submitBtn">
+                        <i class="fas fa-search"></i> Analyze Image
+                    </button>
+                </div>
+            </form>
+
+            <div class="info-section">
+                <h2>Supported Image Formats</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> JPEG (.jpg, .jpeg)</li>
+                    <li><i class="fas fa-check-circle"></i> PNG (.png)</li>
+                    <li><i class="fas fa-check-circle"></i> BMP (.bmp)</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>For best results, use clear, high-quality medical images.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Image preview functionality
+        const fileInput = document.getElementById('file');
+        const preview = document.getElementById('preview');
+        const previewImage = document.getElementById('previewImage');
+        const removePreview = document.querySelector('.remove-preview');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removePreview.addEventListener('click', function() {
+            fileInput.value = '';
+            preview.style.display = 'none';
+        });
+
+        // Form validation
+        const form = document.getElementById('uploadForm');
+        form.addEventListener('submit', function(e) {
+            const file = fileInput.files[0];
+            const detectionType = document.getElementById('detection_type').value;
+            
+            if (!file || !detectionType) {
+                e.preventDefault();
+                alert('Please select both analysis type and upload an image.');
+            }
+        });
+    </script>
+</body>
+</html>

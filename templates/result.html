@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Prediction Result</title>
+</head>
+<body>
+    <h1>Brain Tumor Prediction Result</h1>
+    
+    <h2>Predicted Tumor Type: {{ tumor_type }}</h2>
+
+    {% if image_filename %}
+        <h3>Uploaded Image:</h3>
+        <img src="{{ url_for('uploaded_file', filename=image_filename) }}" alt="Uploaded Image" width="300">
+    {% endif %}
+
+    <br><br>
+    <a href="/">Upload Another Image</a>
+</body>
+</html>

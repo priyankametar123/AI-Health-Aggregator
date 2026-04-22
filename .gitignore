@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Large trained model files (too large for GitHub; train locally or download separately)
+*.keras
+*.h5
+*.pkl
+*.pt
+*.pth
+
+# Large dataset zip files
+*.zip
+*.tar.gz
+*.rar
+
+# Uploaded images (temporary)
+uploads/*
+!uploads/.gitkeep
+static/uploads/*
+
+# Environment variables
+.env
+.env.local
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
